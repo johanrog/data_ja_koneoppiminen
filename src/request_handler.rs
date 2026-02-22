@@ -95,7 +95,7 @@ impl RequestHandler {
                     Ok(command) => {
                         if command.password == self.db_writes_password {
                             if let Ok(mut ids) = self.enabled_ids.lock() {
-                                if command.writing_enabled {
+                                if command.enabled {
                                     ids.insert(command.id.clone());
                                     return Ok(Response::new(Body::from(format!("Writing enabled for ID '{:}'\n", command.id))));
                                 } else {
